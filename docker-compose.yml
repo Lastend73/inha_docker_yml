@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    image: lastend73/kyukyukyu:backend
+    container_name: backend-server
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  frontend:
+    image: lastend73/kyukyukyu:frontend
+    container_name: frontend-server
+    ports:
+      - "443:443"
+    networks:
+      - app-network
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
